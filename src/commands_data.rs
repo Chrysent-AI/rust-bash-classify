@@ -540,6 +540,16 @@ pub const COMMANDS: &[(&str, &str, &str)] = &[
         include_str!("../vendor/commands/openssl.yaml"),
     ),
     (
+        "opi-beta",
+        "commands/opi-beta.yaml",
+        include_str!("../vendor/commands/opi-beta.yaml"),
+    ),
+    (
+        "opi-perf",
+        "commands/opi-perf.yaml",
+        include_str!("../vendor/commands/opi-perf.yaml"),
+    ),
+    (
         "opi",
         "commands/opi.yaml",
         include_str!("../vendor/commands/opi.yaml"),

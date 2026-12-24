@@ -1,0 +1,6 @@
+# $schema: ../../../schemas/command.schema.json
+command: opi-perf
+description: "Performance-instrumented build of the OPI command line"
+# The same program as opi under another name: bound by the same rules,
+# including the delegating lock.
+alias_of: opi

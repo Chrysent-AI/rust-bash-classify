@@ -525,3 +525,28 @@ fn local_effect_tools_write_in_the_working_area_and_perf_never_hides_a_program()
         );
     }
 }
+
+#[test]
+fn opi_aliases_are_opi_and_bound_by_the_same_rules() {
+    let database = database();
+    for alias in ["opi-perf", "opi-beta"] {
+        let readonly = format!("{alias} status");
+        let locked = format!("{alias} lock git -- git status");
+        for argv in [readonly.as_str(), locked.as_str()] {
+            let words: Vec<&str> = argv.split(' ').collect();
+            assert_eq!(
+                classify(&database, &words),
+                Classification::Readonly,
+                "{alias}: {argv}"
+            );
+        }
+        // Adversarial: the locked command keeps its verdict through the alias.
+        let dangerous = format!("{alias} lock git -- {} --hard", "git reset");
+        let words: Vec<&str> = dangerous.split(' ').collect();
+        assert_eq!(
+            classify(&database, &words),
+            Classification::Dangerous,
+            "{alias}"
+        );
+    }
+}
