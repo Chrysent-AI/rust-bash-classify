@@ -172,6 +172,11 @@ fn dpkg_and_apt_get_query_readonly_and_mutate_dangerously() {
         &["apt-get", "policy", "pkg"],
         &["apt-get", "show", "pkg"],
         &["apt-get", "search", "pkg"],
+        &["apt-get", "remove", "-s", "nginx"],
+        &["apt-get", "--simulate", "purge", "nginx"],
+        &["apt-get", "install", "--dry-run", "curl"],
+        &["apt", "remove", "--dry-run", "nginx"],
+        &["apt-get", "-s", "remove", "nginx"],
     ];
     for argv in readonly {
         assert_eq!(
