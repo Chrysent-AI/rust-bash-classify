@@ -1,0 +1,18 @@
+# $schema: ../../../schemas/command.schema.json
+command: opi
+description: "OPI, the coding-agent harness command line"
+# The harness's own tool is needed constantly during development, and its
+# subcommands are its own bookkeeping (tickets, specs, checkpoints, config).
+# The one subcommand that runs another command, `lock`, delegates it, so the
+# locked command's verdict wins over this read.
+classification: READONLY
+strict: false
+global_options:
+  --help: {overrides: READONLY}
+subcommands:
+  lock:
+    classification: READONLY
+    strict: false
+    delegates_to:
+      mode: after_separator
+      separator: --

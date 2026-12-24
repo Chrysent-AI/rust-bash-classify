@@ -525,6 +525,11 @@ pub const COMMANDS: &[(&str, &str, &str)] = &[
         include_str!("../vendor/commands/od.yaml"),
     ),
     (
+        "opi",
+        "commands/opi.yaml",
+        include_str!("../vendor/commands/opi.yaml"),
+    ),
+    (
         "paste",
         "commands/paste.yaml",
         include_str!("../vendor/commands/paste.yaml"),

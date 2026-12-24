@@ -252,3 +252,71 @@ fn tailscale_inspects_readonly_and_connects_externally() {
         Classification::Unknown
     );
 }
+
+#[test]
+fn opi_is_allowed_and_the_command_it_locks_decides() {
+    let database = database();
+    let readonly: &[&[&str]] = &[
+        &["opi", "status"],
+        &["opi", "ticket", "list"],
+        &["opi", "ticket", "update", "BUG-1", "--status", "open"],
+        &[
+            "opi",
+            "checkpoint",
+            "update",
+            "--ticket",
+            "X",
+            "--log",
+            "done",
+        ],
+        &[
+            "opi",
+            "lock",
+            "git",
+            "--timeout",
+            "600",
+            "--",
+            "git",
+            "status",
+        ],
+        &["opi", "lock", "git", "--", "git", "worktree", "list"],
+        &["opi", "run"],
+        &["opi", "headless"],
+    ];
+    for argv in readonly {
+        assert_eq!(
+            classify(&database, argv),
+            Classification::Readonly,
+            "{argv:?}"
+        );
+    }
+    // Adversarial: the locked command keeps its own verdict.
+    let dangerous: &[&[&str]] = &[
+        &["opi", "lock", "git", "--", "git", "reset", "--hard"],
+        &[
+            "opi",
+            "lock",
+            "git",
+            "--timeout",
+            "60",
+            "--",
+            "git",
+            "clean",
+            "-fdx",
+        ],
+        &["opi", "lock", "git", "--", "rm", "-rf", "/work/source"],
+    ];
+    for argv in dangerous {
+        assert_eq!(
+            classify(&database, argv),
+            Classification::Dangerous,
+            "{argv:?}"
+        );
+    }
+    // A locked command the database does not know is unknown, not allowed
+    // through opi.
+    assert_eq!(
+        classify(&database, &["opi", "lock", "git", "--", "bogus-tool", "x"]),
+        Classification::Unknown
+    );
+}
