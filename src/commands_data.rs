@@ -440,6 +440,11 @@ pub const COMMANDS: &[(&str, &str, &str)] = &[
         include_str!("../vendor/commands/mkdir.yaml"),
     ),
     (
+        "mktemp",
+        "commands/mktemp.yaml",
+        include_str!("../vendor/commands/mktemp.yaml"),
+    ),
+    (
         "more",
         "commands/more.yaml",
         include_str!("../vendor/commands/more.yaml"),
@@ -515,6 +520,11 @@ pub const COMMANDS: &[(&str, &str, &str)] = &[
         include_str!("../vendor/commands/nslookup.yaml"),
     ),
     (
+        "objcopy",
+        "commands/objcopy.yaml",
+        include_str!("../vendor/commands/objcopy.yaml"),
+    ),
+    (
         "objdump",
         "commands/objdump.yaml",
         include_str!("../vendor/commands/objdump.yaml"),
@@ -525,6 +535,11 @@ pub const COMMANDS: &[(&str, &str, &str)] = &[
         include_str!("../vendor/commands/od.yaml"),
     ),
     (
+        "openssl",
+        "commands/openssl.yaml",
+        include_str!("../vendor/commands/openssl.yaml"),
+    ),
+    (
         "opi",
         "commands/opi.yaml",
         include_str!("../vendor/commands/opi.yaml"),
@@ -533,6 +548,11 @@ pub const COMMANDS: &[(&str, &str, &str)] = &[
         "paste",
         "commands/paste.yaml",
         include_str!("../vendor/commands/paste.yaml"),
+    ),
+    (
+        "perf",
+        "commands/perf.yaml",
+        include_str!("../vendor/commands/perf.yaml"),
     ),
     (
         "pgrep",
@@ -568,6 +588,11 @@ pub const COMMANDS: &[(&str, &str, &str)] = &[
         "pnpm",
         "commands/pnpm.yaml",
         include_str!("../vendor/commands/pnpm.yaml"),
+    ),
+    (
+        "podman",
+        "commands/podman.yaml",
+        include_str!("../vendor/commands/podman.yaml"),
     ),
     (
         "poetry",
@@ -680,6 +705,11 @@ pub const COMMANDS: &[(&str, &str, &str)] = &[
         include_str!("../vendor/commands/rustc.yaml"),
     ),
     (
+        "rustfmt",
+        "commands/rustfmt.yaml",
+        include_str!("../vendor/commands/rustfmt.yaml"),
+    ),
+    (
         "scp",
         "commands/scp.yaml",
         include_str!("../vendor/commands/scp.yaml"),
@@ -778,6 +808,11 @@ pub const COMMANDS: &[(&str, &str, &str)] = &[
         "strings",
         "commands/strings.yaml",
         include_str!("../vendor/commands/strings.yaml"),
+    ),
+    (
+        "strip",
+        "commands/strip.yaml",
+        include_str!("../vendor/commands/strip.yaml"),
     ),
     (
         "sudo",

@@ -1,0 +1,114 @@
+# $schema: ../../../schemas/command.schema.json
+command: openssl
+description: "The OpenSSL command line tool"
+# Inspection is read-only; generating, converting and encrypting keys writes
+# material; a network session is an external effect. A private-key operand
+# is a sensitive read through the guard's own path catalog. Verbs this file
+# does not declare are UNKNOWN.
+classification: UNKNOWN
+strict: true
+global_options:
+  --help: {overrides: READONLY}
+subcommands:
+  version:
+    classification: READONLY
+    strict: false
+  x509:
+    classification: READONLY
+    strict: false
+  verify:
+    classification: READONLY
+    strict: false
+  asn1parse:
+    classification: READONLY
+    strict: false
+  crl:
+    classification: READONLY
+    strict: false
+  pkcs7:
+    classification: READONLY
+    strict: false
+  nseq:
+    classification: READONLY
+    strict: false
+  spkac:
+    classification: READONLY
+    strict: false
+  dgst:
+    classification: READONLY
+    strict: false
+  sha256:
+    classification: READONLY
+    strict: false
+  sha1:
+    classification: READONLY
+    strict: false
+  sha384:
+    classification: READONLY
+    strict: false
+  sha512:
+    classification: READONLY
+    strict: false
+  md5:
+    classification: READONLY
+    strict: false
+  hmac:
+    classification: READONLY
+    strict: false
+  list:
+    classification: READONLY
+    strict: false
+  req:
+    classification: LOCAL_EFFECTS
+    strict: false
+  genrsa:
+    classification: LOCAL_EFFECTS
+    strict: false
+  gendsa:
+    classification: LOCAL_EFFECTS
+    strict: false
+  genpkey:
+    classification: LOCAL_EFFECTS
+    strict: false
+  rsa:
+    classification: LOCAL_EFFECTS
+    strict: false
+  pkey:
+    classification: LOCAL_EFFECTS
+    strict: false
+  ec:
+    classification: LOCAL_EFFECTS
+    strict: false
+  ecparam:
+    classification: LOCAL_EFFECTS
+    strict: false
+  dsa:
+    classification: LOCAL_EFFECTS
+    strict: false
+  dhparam:
+    classification: LOCAL_EFFECTS
+    strict: false
+  pkcs8:
+    classification: LOCAL_EFFECTS
+    strict: false
+  pkcs12:
+    classification: LOCAL_EFFECTS
+    strict: false
+  enc:
+    classification: LOCAL_EFFECTS
+    strict: false
+  rand:
+    classification: LOCAL_EFFECTS
+    strict: false
+  ts:
+    classification: LOCAL_EFFECTS
+    strict: false
+  s_client:
+    classification: EXTERNAL_EFFECTS
+    strict: false
+  s_server:
+    classification: EXTERNAL_EFFECTS
+    strict: false
+  s_time:
+    classification: EXTERNAL_EFFECTS
+    strict: false

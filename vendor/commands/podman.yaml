@@ -1,0 +1,308 @@
+# $schema: ../../../schemas/command.schema.json
+command: podman
+description: "Manage containers, images, pods and volumes"
+# Mirrors docker, with the owner's rule for development work: starting and
+# stopping containers is development, deleting or pruning them is dangerous.
+# Verbs this file does not declare are UNKNOWN, never a silent read.
+classification: UNKNOWN
+strict: true
+global_options:
+  --help: {overrides: READONLY}
+subcommands:
+  ps:
+    classification: READONLY
+    strict: false
+  images:
+    classification: READONLY
+    strict: false
+  inspect:
+    classification: READONLY
+    strict: false
+  logs:
+    classification: READONLY
+    strict: false
+  info:
+    classification: READONLY
+    strict: false
+  version:
+    classification: READONLY
+    strict: false
+  stats:
+    classification: READONLY
+    strict: false
+  top:
+    classification: READONLY
+    strict: false
+  port:
+    classification: READONLY
+    strict: false
+  diff:
+    classification: READONLY
+    strict: false
+  history:
+    classification: READONLY
+    strict: false
+  events:
+    classification: READONLY
+    strict: false
+  start:
+    classification: EXTERNAL_EFFECTS
+    strict: false
+  stop:
+    classification: EXTERNAL_EFFECTS
+    strict: false
+  restart:
+    classification: EXTERNAL_EFFECTS
+    strict: false
+  pause:
+    classification: EXTERNAL_EFFECTS
+    strict: false
+  unpause:
+    classification: EXTERNAL_EFFECTS
+    strict: false
+  create:
+    classification: EXTERNAL_EFFECTS
+    strict: false
+  cp:
+    classification: EXTERNAL_EFFECTS
+    strict: false
+  kill:
+    classification: DANGEROUS
+    strict: false
+  rm:
+    classification: DANGEROUS
+    strict: false
+  rmi:
+    classification: DANGEROUS
+    strict: false
+  run:
+    classification: DANGEROUS
+    strict: false
+  exec:
+    classification: DANGEROUS
+    strict: false
+  build:
+    classification: LOCAL_EFFECTS
+    strict: false
+  pull:
+    classification: LOCAL_EFFECTS
+    strict: false
+  load:
+    classification: LOCAL_EFFECTS
+    strict: false
+  save:
+    classification: LOCAL_EFFECTS
+    strict: false
+  import:
+    classification: LOCAL_EFFECTS
+    strict: false
+  export:
+    classification: LOCAL_EFFECTS
+    strict: false
+  push:
+    classification: EXTERNAL_EFFECTS
+    strict: false
+  tag:
+    classification: EXTERNAL_EFFECTS
+    strict: false
+  container:
+    classification: UNKNOWN
+    strict: true
+    subcommands:
+      ls:
+        classification: READONLY
+        strict: false
+      list:
+        classification: READONLY
+        strict: false
+      inspect:
+        classification: READONLY
+        strict: false
+      logs:
+        classification: READONLY
+        strict: false
+      top:
+        classification: READONLY
+        strict: false
+      port:
+        classification: READONLY
+        strict: false
+      stats:
+        classification: READONLY
+        strict: false
+      diff:
+        classification: READONLY
+        strict: false
+      start:
+        classification: EXTERNAL_EFFECTS
+        strict: false
+      stop:
+        classification: EXTERNAL_EFFECTS
+        strict: false
+      restart:
+        classification: EXTERNAL_EFFECTS
+        strict: false
+      kill:
+        classification: DANGEROUS
+        strict: false
+      rm:
+        classification: DANGEROUS
+        strict: false
+      prune:
+        classification: DANGEROUS
+        strict: false
+      run:
+        classification: DANGEROUS
+        strict: false
+      exec:
+        classification: DANGEROUS
+        strict: false
+  image:
+    classification: UNKNOWN
+    strict: true
+    subcommands:
+      ls:
+        classification: READONLY
+        strict: false
+      list:
+        classification: READONLY
+        strict: false
+      inspect:
+        classification: READONLY
+        strict: false
+      history:
+        classification: READONLY
+        strict: false
+      exists:
+        classification: READONLY
+        strict: false
+      tree:
+        classification: READONLY
+        strict: false
+      pull:
+        classification: LOCAL_EFFECTS
+        strict: false
+      build:
+        classification: LOCAL_EFFECTS
+        strict: false
+      push:
+        classification: EXTERNAL_EFFECTS
+        strict: false
+      tag:
+        classification: EXTERNAL_EFFECTS
+        strict: false
+      rm:
+        classification: DANGEROUS
+        strict: false
+      prune:
+        classification: DANGEROUS
+        strict: false
+      untag:
+        classification: DANGEROUS
+        strict: false
+  volume:
+    classification: UNKNOWN
+    strict: true
+    subcommands:
+      ls:
+        classification: READONLY
+        strict: false
+      list:
+        classification: READONLY
+        strict: false
+      inspect:
+        classification: READONLY
+        strict: false
+      create:
+        classification: LOCAL_EFFECTS
+        strict: false
+      export:
+        classification: LOCAL_EFFECTS
+        strict: false
+      import:
+        classification: LOCAL_EFFECTS
+        strict: false
+      rm:
+        classification: DANGEROUS
+        strict: false
+      prune:
+        classification: DANGEROUS
+        strict: false
+  system:
+    classification: UNKNOWN
+    strict: true
+    subcommands:
+      info:
+        classification: READONLY
+        strict: false
+      df:
+        classification: READONLY
+        strict: false
+      events:
+        classification: READONLY
+        strict: false
+      prune:
+        classification: DANGEROUS
+        strict: false
+      reset:
+        classification: DANGEROUS
+        strict: false
+      service:
+        classification: EXTERNAL_EFFECTS
+        strict: false
+  compose:
+    classification: UNKNOWN
+    strict: true
+    subcommands:
+      ps:
+        classification: READONLY
+        strict: false
+      logs:
+        classification: READONLY
+        strict: false
+      top:
+        classification: READONLY
+        strict: false
+      config:
+        classification: READONLY
+        strict: false
+      images:
+        classification: READONLY
+        strict: false
+      up:
+        classification: EXTERNAL_EFFECTS
+        strict: false
+      start:
+        classification: EXTERNAL_EFFECTS
+        strict: false
+      stop:
+        classification: EXTERNAL_EFFECTS
+        strict: false
+      restart:
+        classification: EXTERNAL_EFFECTS
+        strict: false
+      create:
+        classification: EXTERNAL_EFFECTS
+        strict: false
+      build:
+        classification: LOCAL_EFFECTS
+        strict: false
+      pull:
+        classification: LOCAL_EFFECTS
+        strict: false
+      push:
+        classification: EXTERNAL_EFFECTS
+        strict: false
+      down:
+        classification: DANGEROUS
+        strict: false
+      rm:
+        classification: DANGEROUS
+        strict: false
+  generate:
+    classification: UNKNOWN
+    strict: true
+    subcommands:
+      kube:
+        classification: READONLY
+        strict: false

@@ -1,0 +1,7 @@
+# $schema: ../../../schemas/command.schema.json
+command: objcopy
+description: "Copy and translate object files"
+classification: LOCAL_EFFECTS
+strict: false
+global_options:
+  --help: {overrides: READONLY}

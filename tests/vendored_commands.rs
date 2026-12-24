@@ -320,3 +320,196 @@ fn opi_is_allowed_and_the_command_it_locks_decides() {
         Classification::Unknown
     );
 }
+
+#[test]
+fn podman_start_and_stop_are_development_and_deleting_is_dangerous() {
+    let database = database();
+    let readonly: &[&[&str]] = &[
+        &["podman", "ps"],
+        &["podman", "ps", "--format", "{{.ID}} {{.Command}}"],
+        &["podman", "images"],
+        &["podman", "inspect", "c"],
+        &["podman", "logs", "--since", "24h", "c"],
+        &["podman", "version"],
+        &["podman", "container", "ls"],
+        &["podman", "container", "inspect", "c"],
+        &["podman", "image", "ls"],
+        &["podman", "volume", "ls"],
+        &["podman", "system", "df"],
+        &["podman", "compose", "ps"],
+        &["podman", "compose", "config"],
+    ];
+    for argv in readonly {
+        assert_eq!(
+            classify(&database, argv),
+            Classification::Readonly,
+            "{argv:?}"
+        );
+    }
+    // Owner's rule: starting and stopping containers is development work.
+    let external: &[&[&str]] = &[
+        &["podman", "stop", "c"],
+        &["podman", "start", "c"],
+        &["podman", "restart", "c"],
+        &["podman", "container", "stop", "c"],
+        &["podman", "compose", "stop"],
+        &["podman", "compose", "up", "-d"],
+        &["podman", "create", "docker.io/multiarch/qemu-user-static"],
+        &["podman", "cp", "c:/usr/bin/q", "/tmp/q"],
+    ];
+    for argv in external {
+        assert_eq!(
+            classify(&database, argv),
+            Classification::ExternalEffects,
+            "{argv:?}"
+        );
+    }
+    let local: &[&[&str]] = &[
+        &["podman", "build", "-t", "img", "."],
+        &["podman", "pull", "img"],
+        &["podman", "export", "c"],
+        &["podman", "volume", "create", "v"],
+    ];
+    for argv in local {
+        assert_eq!(
+            classify(&database, argv),
+            Classification::LocalEffects,
+            "{argv:?}"
+        );
+    }
+    // Adversarial: deleting or pruning is dangerous, through every spelling.
+    let dangerous: &[&[&str]] = &[
+        &["podman", "rm", "c"],
+        &["podman", "rm", "-f", "c"],
+        &["podman", "rmi", "img"],
+        &["podman", "kill", "c"],
+        &["podman", "container", "rm", "c"],
+        &["podman", "container", "prune"],
+        &["podman", "image", "rm", "img"],
+        &["podman", "image", "prune"],
+        &["podman", "volume", "rm", "v"],
+        &["podman", "volume", "prune"],
+        &["podman", "system", "prune", "-a"],
+        &["podman", "system", "reset"],
+        &["podman", "compose", "down"],
+        &["podman", "compose", "rm"],
+        &["podman", "run", "--rm", "img"],
+        &["podman", "exec", "c", "sh"],
+    ];
+    for argv in dangerous {
+        assert_eq!(
+            classify(&database, argv),
+            Classification::Dangerous,
+            "{argv:?}"
+        );
+    }
+    // Undeclared verbs never read as harmless.
+    for argv in [
+        &["podman", "bogus"][..],
+        &["podman", "volume", "bogus"],
+        &["podman", "machine", "rm"],
+    ] {
+        assert_eq!(
+            classify(&database, argv),
+            Classification::Unknown,
+            "{argv:?}"
+        );
+    }
+}
+
+#[test]
+fn openssl_inspects_readonly_and_writes_key_material_locally() {
+    let database = database();
+    let readonly: &[&[&str]] = &[
+        &["openssl", "version"],
+        &["openssl", "x509", "-in", "c.pem", "-text", "-noout"],
+        &["openssl", "verify", "-CAfile", "ca.pem", "c.pem"],
+        &["openssl", "dgst", "-sha256", "file"],
+        &["openssl", "sha256", "file"],
+    ];
+    for argv in readonly {
+        assert_eq!(
+            classify(&database, argv),
+            Classification::Readonly,
+            "{argv:?}"
+        );
+    }
+    let local: &[&[&str]] = &[
+        &["openssl", "genrsa", "-out", "key.pem", "2048"],
+        &[
+            "openssl", "req", "-x509", "-newkey", "rsa:2048", "-nodes", "-out", "c.pem",
+        ],
+        &["openssl", "rsa", "-in", "key.pem", "-check"],
+        &["openssl", "pkey", "-in", "key.pem", "-text", "-noout"],
+        &["openssl", "enc", "-aes-256-cbc", "-d", "-in", "file"],
+    ];
+    for argv in local {
+        assert_eq!(
+            classify(&database, argv),
+            Classification::LocalEffects,
+            "{argv:?}"
+        );
+    }
+    assert_eq!(
+        classify(&database, &["openssl", "s_client", "-connect", "host:443"]),
+        Classification::ExternalEffects
+    );
+    assert_eq!(
+        classify(&database, &["openssl", "bogus"]),
+        Classification::Unknown
+    );
+}
+
+#[test]
+fn local_effect_tools_write_in_the_working_area_and_perf_never_hides_a_program() {
+    let database = database();
+    for argv in [
+        &["mktemp", "/tmp/x-XXXXXX"][..],
+        &["mktemp", "-d", "/tmp/d-XXXX"],
+        &["objcopy", "-O", "binary", "a", "b"],
+        &["strip", "bin"],
+        &["rustfmt", "src/main.rs"],
+        &["rustfmt", "--edition", "2021", "src/lib.rs"],
+    ] {
+        assert_eq!(
+            classify(&database, argv),
+            Classification::LocalEffects,
+            "{argv:?}"
+        );
+    }
+    for argv in [
+        &["rustfmt", "--check", "src/main.rs"][..],
+        &["rustfmt", "--version"],
+    ] {
+        assert_eq!(
+            classify(&database, argv),
+            Classification::Readonly,
+            "{argv:?}"
+        );
+    }
+    for argv in [
+        &["perf", "report"][..],
+        &["perf", "list"],
+        &["perf", "annotate", "-i", "perf.data"],
+    ] {
+        assert_eq!(
+            classify(&database, argv),
+            Classification::Readonly,
+            "{argv:?}"
+        );
+    }
+    // Adversarial: a verb that runs another program stays UNKNOWN; it must
+    // never classify as a harmless read that hides the program it runs.
+    for argv in [
+        &["perf", "stat", "--", "rm", "-rf", "/work/source"][..],
+        &["perf", "record", "-g", "--", "./bench"],
+        &["perf", "trace", "ls"],
+        &["perf", "bogus"],
+    ] {
+        assert_eq!(
+            classify(&database, argv),
+            Classification::Unknown,
+            "{argv:?}"
+        );
+    }
+}

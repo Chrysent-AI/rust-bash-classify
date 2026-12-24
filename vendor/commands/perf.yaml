@@ -1,0 +1,35 @@
+# $schema: ../../../schemas/command.schema.json
+command: perf
+description: "Linux profiling tools"
+# Reading a recorded perf.data is read-only. The verbs that run another
+# program (record, stat, trace, probe, bench, top, sched, inject) are left
+# undeclared on purpose: classifying them would hide the program they run.
+classification: UNKNOWN
+strict: true
+global_options:
+  --help: {overrides: READONLY}
+subcommands:
+  report:
+    classification: READONLY
+    strict: false
+  list:
+    classification: READONLY
+    strict: false
+  annotate:
+    classification: READONLY
+    strict: false
+  archive:
+    classification: READONLY
+    strict: false
+  script:
+    classification: READONLY
+    strict: false
+  dump:
+    classification: READONLY
+    strict: false
+  data:
+    classification: READONLY
+    strict: false
+  evlist:
+    classification: READONLY
+    strict: false

@@ -1,0 +1,11 @@
+# $schema: ../../../schemas/command.schema.json
+command: rustfmt
+description: "Format Rust source code"
+classification: LOCAL_EFFECTS
+strict: false
+global_options:
+  --help: {overrides: READONLY}
+options:
+  --check: {overrides: READONLY}
+  --version: {overrides: READONLY}
+  -V: {overrides: READONLY}
