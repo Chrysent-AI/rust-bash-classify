@@ -1,0 +1,9 @@
+# $schema: ../../../schemas/command.schema.json
+command: exit
+description: "Exit the shell"
+classification: READONLY
+# No option of this command has an effect beyond its output, so an
+# undeclared option keeps the read-only verdict.
+strict: false
+global_options:
+  --help: {overrides: READONLY}

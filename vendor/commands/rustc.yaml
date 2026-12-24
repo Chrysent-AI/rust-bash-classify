@@ -1,0 +1,13 @@
+# $schema: ../../../schemas/command.schema.json
+command: rustc
+description: "The Rust compiler"
+# Compiling writes build output; asking about the compiler does not.
+classification: LOCAL_EFFECTS
+strict: false
+global_options:
+  --help: {overrides: READONLY}
+options:
+  --version: {overrides: READONLY}
+  -V: {overrides: READONLY}
+  -vV: {overrides: READONLY}
+  --print: {takes_value: true, overrides: READONLY}

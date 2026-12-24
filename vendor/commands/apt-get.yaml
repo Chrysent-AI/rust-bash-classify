@@ -1,0 +1,70 @@
+# $schema: ../../../schemas/command.schema.json
+command: apt-get
+description: "Debian APT package handling utility"
+# Mirrors apt: queries are read-only, refreshing indexes touches the
+# system, and changing installed packages is dangerous.
+# UNKNOWN at the top: an undeclared verb never reads as harmless (a node
+# without a classification defaults to READONLY, as the vendored docker
+# and apt definitions do).
+classification: UNKNOWN
+strict: true
+global_options:
+  --help: {overrides: READONLY}
+subcommands:
+  list:
+    classification: READONLY
+    strict: false
+  show:
+    classification: READONLY
+    strict: false
+  search:
+    classification: READONLY
+    strict: false
+  policy:
+    classification: READONLY
+    strict: false
+  showpkg:
+    classification: READONLY
+    strict: false
+  depends:
+    classification: READONLY
+    strict: false
+  check:
+    classification: READONLY
+    strict: false
+  download:
+    classification: LOCAL_EFFECTS
+    strict: false
+  update:
+    classification: EXTERNAL_EFFECTS
+    strict: false
+  install:
+    classification: DANGEROUS
+    strict: false
+  reinstall:
+    classification: DANGEROUS
+    strict: false
+  remove:
+    classification: DANGEROUS
+    strict: false
+  purge:
+    classification: DANGEROUS
+    strict: false
+  upgrade:
+    classification: DANGEROUS
+    strict: false
+  dist-upgrade:
+    classification: DANGEROUS
+    strict: false
+  full-upgrade:
+    classification: DANGEROUS
+    strict: false
+  autoremove:
+    classification: DANGEROUS
+    strict: false
+  clean:
+    classification: DANGEROUS
+    strict: false
+  autoclean:
+    classification: DANGEROUS
+    strict: false
