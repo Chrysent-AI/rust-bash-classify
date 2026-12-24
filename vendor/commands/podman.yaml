@@ -6,8 +6,21 @@ description: "Manage containers, images, pods and volumes"
 # Verbs this file does not declare are UNKNOWN, never a silent read.
 classification: UNKNOWN
 strict: true
+# The remote-service and storage globals are stripped before the verb, so a
+# prefixed destructive verb still reaches its verdict.
 global_options:
   --help: {overrides: READONLY}
+  --connection: {takes_value: true, aliases: [-c]}
+  --url: {takes_value: true}
+  --identity: {takes_value: true}
+  --context: {takes_value: true}
+  --log-level: {takes_value: true, aliases: [-l]}
+  --remote: {aliases: [-r]}
+  --tmpdir: {takes_value: true}
+  --root: {takes_value: true}
+  --runroot: {takes_value: true}
+  --runtime: {takes_value: true}
+  --storage-driver: {takes_value: true}
 subcommands:
   ps:
     classification: READONLY

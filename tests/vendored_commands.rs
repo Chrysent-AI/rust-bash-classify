@@ -392,9 +392,21 @@ fn podman_start_and_stop_are_development_and_deleting_is_dangerous() {
         &["podman", "system", "prune", "-a"],
         &["podman", "system", "reset"],
         &["podman", "compose", "down"],
-        &["podman", "compose", "rm"],
+        &["podman", "rm", "--ignore", "c"],
+        &["podman", "rm", "-t", "5", "c"],
+        &["podman", "--context", "prod", "system", "prune"],
+        &[
+            "podman",
+            "--remote",
+            "--url",
+            "tcp://prod:8080",
+            "volume",
+            "prune",
+        ],
+        &["podman", "--connection=prod", "rm", "-f", "c"],
         &["podman", "run", "--rm", "img"],
-        &["podman", "exec", "c", "sh"],
+        &["podman", "exec", "-it", "c", "sh"],
+        &["podman", "compose", "rm"],
     ];
     for argv in dangerous {
         assert_eq!(
