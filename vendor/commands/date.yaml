@@ -2,9 +2,41 @@
 command: date
 description: "Display or set the system date and time"
 classification: READONLY
+# Displaying the date has no effect; only setting it does. The display options
+# and their attached spellings are declared so they stay READONLY; an option
+# this file does not know is still UNKNOWN, and setting the clock DANGEROUS.
 strict: true
 global_options:
   --help: {overrides: READONLY}
 options:
   -s: {takes_value: true, overrides: DANGEROUS}
   --set: {takes_value: true, overrides: DANGEROUS, aliases: [-s]}
+  -u: {}
+  --utc: {}
+  --universal: {aliases: [-u, --utc]}
+  -R: {}
+  --rfc-email: {aliases: [-R]}
+  --iso-8601: {takes_value: true}
+  -I: {takes_value: true, aliases: [--iso-8601]}
+  -Iseconds: {aliases: [--iso-8601]}
+  -Iminutes: {aliases: [--iso-8601]}
+  -Ihours: {aliases: [--iso-8601]}
+  -Idate: {aliases: [--iso-8601]}
+  --rfc-3339: {takes_value: true}
+  -D: {takes_value: true}
+  --debug: {aliases: [-D]}
+  --resolution: {}
+  -r: {takes_value: true}
+  --reference: {takes_value: true, aliases: [-r]}
+  -d: {takes_value: true}
+  --date: {takes_value: true, aliases: [-d]}
+  -f: {takes_value: true}
+  --file: {takes_value: true, aliases: [-f]}
+  -v: {takes_value: true}
+  -j: {}
+  -n: {}
+  -a: {}
+  -e: {}
+  -x: {}
+  -p: {takes_value: true}
+  -c: {takes_value: true}

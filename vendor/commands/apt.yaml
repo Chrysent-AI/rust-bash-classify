@@ -4,6 +4,7 @@ description: "Debian package management tool"
 strict: false
 global_options:
   --help: {overrides: READONLY}
+  --simulate: {overrides: READONLY, aliases: [-s, --dry-run, --just-print]}
 subcommands:
   list:
     classification: READONLY
@@ -13,13 +14,28 @@ subcommands:
     classification: READONLY
   install:
     classification: DANGEROUS
+    strict: false
+    options:
+      --simulate: {overrides: READONLY, aliases: [-s, --dry-run, --just-print]}
   remove:
     classification: DANGEROUS
+    strict: false
+    options:
+      --simulate: {overrides: READONLY, aliases: [-s, --dry-run, --just-print]}
   purge:
     classification: DANGEROUS
+    strict: false
+    options:
+      --simulate: {overrides: READONLY, aliases: [-s, --dry-run, --just-print]}
   update:
     classification: EXTERNAL_EFFECTS
   upgrade:
     classification: DANGEROUS
+    strict: false
+    options:
+      --simulate: {overrides: READONLY, aliases: [-s, --dry-run, --just-print]}
   autoremove:
     classification: DANGEROUS
+    strict: false
+    options:
+      --simulate: {overrides: READONLY, aliases: [-s, --dry-run, --just-print]}

@@ -1,0 +1,18 @@
+# $schema: ../../../schemas/command.schema.json
+command: dpkg
+description: "Debian package manager"
+# Querying is read-only; installing, removing, purging and configuring
+# packages change the system.
+classification: READONLY
+strict: false
+global_options:
+  --help: {overrides: READONLY}
+options:
+  -i: {takes_value: true, overrides: DANGEROUS}
+  --install: {takes_value: true, overrides: DANGEROUS}
+  --unpack: {takes_value: true, overrides: DANGEROUS}
+  -r: {takes_value: true, overrides: DANGEROUS}
+  --remove: {takes_value: true, overrides: DANGEROUS}
+  -P: {takes_value: true, overrides: DANGEROUS}
+  --purge: {takes_value: true, overrides: DANGEROUS}
+  --configure: {takes_value: true, overrides: DANGEROUS}

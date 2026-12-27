@@ -1,0 +1,54 @@
+# $schema: ../../../schemas/command.schema.json
+command: tailscale
+description: "Tailscale client"
+# Inspection is read-only; connecting and disconnecting change the
+# machine's network state; `tailscale ssh` runs a command on another
+# machine and is dangerous like any remote shell.
+# UNKNOWN at the top: an undeclared verb never reads as harmless (a node
+# without a classification defaults to READONLY, as the vendored docker
+# and apt definitions do).
+classification: UNKNOWN
+strict: true
+global_options:
+  --help: {overrides: READONLY}
+subcommands:
+  status:
+    classification: READONLY
+    strict: false
+  ip:
+    classification: READONLY
+    strict: false
+  netcheck:
+    classification: READONLY
+    strict: false
+  whois:
+    classification: READONLY
+    strict: false
+  ping:
+    classification: READONLY
+    strict: false
+  version:
+    classification: READONLY
+    strict: false
+  up:
+    classification: EXTERNAL_EFFECTS
+    strict: false
+  down:
+    classification: EXTERNAL_EFFECTS
+    strict: false
+  logout:
+    classification: EXTERNAL_EFFECTS
+    strict: false
+  login:
+    classification: EXTERNAL_EFFECTS
+    strict: false
+  ssh:
+    classification: DANGEROUS
+    strict: false
+  dns:
+    classification: UNKNOWN
+    strict: true
+    subcommands:
+      status:
+        classification: READONLY
+        strict: false

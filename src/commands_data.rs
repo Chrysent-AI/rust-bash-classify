@@ -10,6 +10,11 @@ pub const COMMANDS: &[(&str, &str, &str)] = &[
         include_str!("../vendor/commands/agent-browser.yaml"),
     ),
     (
+        "apt-get",
+        "commands/apt-get.yaml",
+        include_str!("../vendor/commands/apt-get.yaml"),
+    ),
+    (
         "apt",
         "commands/apt.yaml",
         include_str!("../vendor/commands/apt.yaml"),
@@ -18,6 +23,11 @@ pub const COMMANDS: &[(&str, &str, &str)] = &[
         "awk",
         "commands/awk.yaml",
         include_str!("../vendor/commands/awk.yaml"),
+    ),
+    (
+        "base64",
+        "commands/base64.yaml",
+        include_str!("../vendor/commands/base64.yaml"),
     ),
     (
         "basename",
@@ -35,9 +45,19 @@ pub const COMMANDS: &[(&str, &str, &str)] = &[
         include_str!("../vendor/commands/bash.yaml"),
     ),
     (
+        "bc",
+        "commands/bc.yaml",
+        include_str!("../vendor/commands/bc.yaml"),
+    ),
+    (
         "black",
         "commands/black.yaml",
         include_str!("../vendor/commands/black.yaml"),
+    ),
+    (
+        "break",
+        "commands/break.yaml",
+        include_str!("../vendor/commands/break.yaml"),
     ),
     (
         "brew",
@@ -75,6 +95,16 @@ pub const COMMANDS: &[(&str, &str, &str)] = &[
         include_str!("../vendor/commands/chown.yaml"),
     ),
     (
+        "cmp",
+        "commands/cmp.yaml",
+        include_str!("../vendor/commands/cmp.yaml"),
+    ),
+    (
+        "col",
+        "commands/col.yaml",
+        include_str!("../vendor/commands/col.yaml"),
+    ),
+    (
         "column",
         "commands/column.yaml",
         include_str!("../vendor/commands/column.yaml"),
@@ -85,9 +115,19 @@ pub const COMMANDS: &[(&str, &str, &str)] = &[
         include_str!("../vendor/commands/comm.yaml"),
     ),
     (
+        "command-guard",
+        "commands/command-guard.yaml",
+        include_str!("../vendor/commands/command-guard.yaml"),
+    ),
+    (
         "command",
         "commands/command.yaml",
         include_str!("../vendor/commands/command.yaml"),
+    ),
+    (
+        "continue",
+        "commands/continue.yaml",
+        include_str!("../vendor/commands/continue.yaml"),
     ),
     (
         "cp",
@@ -135,6 +175,16 @@ pub const COMMANDS: &[(&str, &str, &str)] = &[
         include_str!("../vendor/commands/docker.yaml"),
     ),
     (
+        "dpkg-query",
+        "commands/dpkg-query.yaml",
+        include_str!("../vendor/commands/dpkg-query.yaml"),
+    ),
+    (
+        "dpkg",
+        "commands/dpkg.yaml",
+        include_str!("../vendor/commands/dpkg.yaml"),
+    ),
+    (
         "du",
         "commands/du.yaml",
         include_str!("../vendor/commands/du.yaml"),
@@ -153,6 +203,11 @@ pub const COMMANDS: &[(&str, &str, &str)] = &[
         "eslint",
         "commands/eslint.yaml",
         include_str!("../vendor/commands/eslint.yaml"),
+    ),
+    (
+        "exit",
+        "commands/exit.yaml",
+        include_str!("../vendor/commands/exit.yaml"),
     ),
     (
         "expand",
@@ -208,6 +263,11 @@ pub const COMMANDS: &[(&str, &str, &str)] = &[
         "git",
         "commands/git.yaml",
         include_str!("../vendor/commands/git.yaml"),
+    ),
+    (
+        "gitleaks",
+        "commands/gitleaks.yaml",
+        include_str!("../vendor/commands/gitleaks.yaml"),
     ),
     (
         "glab-discussion",
@@ -360,6 +420,11 @@ pub const COMMANDS: &[(&str, &str, &str)] = &[
         include_str!("../vendor/commands/make.yaml"),
     ),
     (
+        "man",
+        "commands/man.yaml",
+        include_str!("../vendor/commands/man.yaml"),
+    ),
+    (
         "md5sum",
         "commands/md5sum.yaml",
         include_str!("../vendor/commands/md5sum.yaml"),
@@ -373,6 +438,11 @@ pub const COMMANDS: &[(&str, &str, &str)] = &[
         "mkdir",
         "commands/mkdir.yaml",
         include_str!("../vendor/commands/mkdir.yaml"),
+    ),
+    (
+        "mktemp",
+        "commands/mktemp.yaml",
+        include_str!("../vendor/commands/mktemp.yaml"),
     ),
     (
         "more",
@@ -415,6 +485,11 @@ pub const COMMANDS: &[(&str, &str, &str)] = &[
         include_str!("../vendor/commands/nl.yaml"),
     ),
     (
+        "nm",
+        "commands/nm.yaml",
+        include_str!("../vendor/commands/nm.yaml"),
+    ),
+    (
         "node",
         "commands/node.yaml",
         include_str!("../vendor/commands/node.yaml"),
@@ -430,6 +505,11 @@ pub const COMMANDS: &[(&str, &str, &str)] = &[
         include_str!("../vendor/commands/npm.yaml"),
     ),
     (
+        "nproc",
+        "commands/nproc.yaml",
+        include_str!("../vendor/commands/nproc.yaml"),
+    ),
+    (
         "npx",
         "commands/npx.yaml",
         include_str!("../vendor/commands/npx.yaml"),
@@ -440,9 +520,54 @@ pub const COMMANDS: &[(&str, &str, &str)] = &[
         include_str!("../vendor/commands/nslookup.yaml"),
     ),
     (
+        "objcopy",
+        "commands/objcopy.yaml",
+        include_str!("../vendor/commands/objcopy.yaml"),
+    ),
+    (
+        "objdump",
+        "commands/objdump.yaml",
+        include_str!("../vendor/commands/objdump.yaml"),
+    ),
+    (
+        "od",
+        "commands/od.yaml",
+        include_str!("../vendor/commands/od.yaml"),
+    ),
+    (
+        "openssl",
+        "commands/openssl.yaml",
+        include_str!("../vendor/commands/openssl.yaml"),
+    ),
+    (
+        "opi-beta",
+        "commands/opi-beta.yaml",
+        include_str!("../vendor/commands/opi-beta.yaml"),
+    ),
+    (
+        "opi-perf",
+        "commands/opi-perf.yaml",
+        include_str!("../vendor/commands/opi-perf.yaml"),
+    ),
+    (
+        "opi",
+        "commands/opi.yaml",
+        include_str!("../vendor/commands/opi.yaml"),
+    ),
+    (
         "paste",
         "commands/paste.yaml",
         include_str!("../vendor/commands/paste.yaml"),
+    ),
+    (
+        "perf",
+        "commands/perf.yaml",
+        include_str!("../vendor/commands/perf.yaml"),
+    ),
+    (
+        "pgrep",
+        "commands/pgrep.yaml",
+        include_str!("../vendor/commands/pgrep.yaml"),
     ),
     (
         "ping",
@@ -473,6 +598,11 @@ pub const COMMANDS: &[(&str, &str, &str)] = &[
         "pnpm",
         "commands/pnpm.yaml",
         include_str!("../vendor/commands/pnpm.yaml"),
+    ),
+    (
+        "podman",
+        "commands/podman.yaml",
+        include_str!("../vendor/commands/podman.yaml"),
     ),
     (
         "poetry",
@@ -530,6 +660,11 @@ pub const COMMANDS: &[(&str, &str, &str)] = &[
         include_str!("../vendor/commands/read.yaml"),
     ),
     (
+        "readelf",
+        "commands/readelf.yaml",
+        include_str!("../vendor/commands/readelf.yaml"),
+    ),
+    (
         "readlink",
         "commands/readlink.yaml",
         include_str!("../vendor/commands/readlink.yaml"),
@@ -538,6 +673,11 @@ pub const COMMANDS: &[(&str, &str, &str)] = &[
         "realpath",
         "commands/realpath.yaml",
         include_str!("../vendor/commands/realpath.yaml"),
+    ),
+    (
+        "return",
+        "commands/return.yaml",
+        include_str!("../vendor/commands/return.yaml"),
     ),
     (
         "rev",
@@ -570,6 +710,16 @@ pub const COMMANDS: &[(&str, &str, &str)] = &[
         include_str!("../vendor/commands/ruff.yaml"),
     ),
     (
+        "rustc",
+        "commands/rustc.yaml",
+        include_str!("../vendor/commands/rustc.yaml"),
+    ),
+    (
+        "rustfmt",
+        "commands/rustfmt.yaml",
+        include_str!("../vendor/commands/rustfmt.yaml"),
+    ),
+    (
         "scp",
         "commands/scp.yaml",
         include_str!("../vendor/commands/scp.yaml"),
@@ -583,6 +733,11 @@ pub const COMMANDS: &[(&str, &str, &str)] = &[
         "seq",
         "commands/seq.yaml",
         include_str!("../vendor/commands/seq.yaml"),
+    ),
+    (
+        "set",
+        "commands/set.yaml",
+        include_str!("../vendor/commands/set.yaml"),
     ),
     (
         "sh",
@@ -600,9 +755,19 @@ pub const COMMANDS: &[(&str, &str, &str)] = &[
         include_str!("../vendor/commands/sha256sum.yaml"),
     ),
     (
+        "shasum",
+        "commands/shasum.yaml",
+        include_str!("../vendor/commands/shasum.yaml"),
+    ),
+    (
         "shellcheck",
         "commands/shellcheck.yaml",
         include_str!("../vendor/commands/shellcheck.yaml"),
+    ),
+    (
+        "shift",
+        "commands/shift.yaml",
+        include_str!("../vendor/commands/shift.yaml"),
     ),
     (
         "slack",
@@ -655,6 +820,11 @@ pub const COMMANDS: &[(&str, &str, &str)] = &[
         include_str!("../vendor/commands/strings.yaml"),
     ),
     (
+        "strip",
+        "commands/strip.yaml",
+        include_str!("../vendor/commands/strip.yaml"),
+    ),
+    (
         "sudo",
         "commands/sudo.yaml",
         include_str!("../vendor/commands/sudo.yaml"),
@@ -673,6 +843,11 @@ pub const COMMANDS: &[(&str, &str, &str)] = &[
         "tail",
         "commands/tail.yaml",
         include_str!("../vendor/commands/tail.yaml"),
+    ),
+    (
+        "tailscale",
+        "commands/tailscale.yaml",
+        include_str!("../vendor/commands/tailscale.yaml"),
     ),
     (
         "tar",
@@ -738,6 +913,11 @@ pub const COMMANDS: &[(&str, &str, &str)] = &[
         "type",
         "commands/type.yaml",
         include_str!("../vendor/commands/type.yaml"),
+    ),
+    (
+        "umask",
+        "commands/umask.yaml",
+        include_str!("../vendor/commands/umask.yaml"),
     ),
     (
         "uname",
@@ -808,6 +988,11 @@ pub const COMMANDS: &[(&str, &str, &str)] = &[
         "xmllint",
         "commands/xmllint.yaml",
         include_str!("../vendor/commands/xmllint.yaml"),
+    ),
+    (
+        "xxd",
+        "commands/xxd.yaml",
+        include_str!("../vendor/commands/xxd.yaml"),
     ),
     (
         "yarn",
